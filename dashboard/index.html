@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rocket Silence · LV–01</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1480px;padding:0 4vw 32px;background:#050d16;color:#ebf7ff;font:15px Arial,sans-serif;--c:#66e8ff;--l:#203748;--m:#94adbf;--a:#ffae75}header,.row,nav,.stats{display:flex;align-items:center;gap:14px}header{height:78px}header strong{letter-spacing:2px;font-size:17px}small,.tag,footer,button,td,.mono{font:12px 'Courier New',monospace;letter-spacing:.5px}small,footer,th{color:var(--m)}.tag{color:var(--c);letter-spacing:1.6px;font-weight:bold}.right{margin-left:auto}button{background:#0d1d2b;color:#bed3e1;border:1px solid #284253;border-radius:7px;padding:10px 14px;cursor:pointer}button:hover,button.on,tr:hover,tr.on{background:#123848;color:var(--c);border-color:#408296}section,article{background:#091522;border:1px solid var(--l);border-radius:16px;overflow:hidden;margin-bottom:16px}article{position:relative;background:#061526}canvas{width:100%;height:100%;position:absolute;inset:0}.hero{position:relative;padding:36px 3%;background:linear-gradient(90deg,#051321fa,transparent 65%)}h1{font-size:clamp(54px,6.1vw,96px);letter-spacing:-.055em;font-weight:400;margin:12px 0 6px;font-variant-numeric:tabular-nums}p{color:#bed1df;margin:0 0 26px;line-height:1.5}.stats{position:relative;background:#071521ed;border-top:1px solid #284252;padding:19px 3%;display:grid;grid-template-columns:repeat(4,1fr)}.stats div+div{border-left:1px solid var(--l);padding-left:12%}b{display:block;font:25px monospace;margin-top:6px;letter-spacing:-1px}em{color:var(--a);font-style:normal}section{padding:22px 2.8%}h2{font-weight:500;letter-spacing:-.5px;font-size:21px;margin:0}nav{gap:6px}#chart{position:relative;height:220px;touch-action:pan-y;cursor:crosshair;margin-top:12px}#chart svg{overflow:visible}input{accent-color:var(--c);width:135px}label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--m)}.detail{display:flex;align-items:center;gap:16px;padding:14px 0 0;border-top:1px solid var(--l);flex-wrap:wrap}.detail strong{font:21px monospace;color:var(--a)}.detail span{font:14px monospace}.scroll{max-height:335px;overflow:auto;margin-top:16px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:13px 10px;border-bottom:1px solid var(--l)}th{position:sticky;top:0;background:#091522;font:12px monospace}td{font-size:14px;white-space:nowrap}i{display:inline-block;width:42%;height:4px;margin-left:12px;background:linear-gradient(90deg,var(--c) var(--v),#183040 var(--v));vertical-align:middle}tr{cursor:pointer}footer{line-height:1.7}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 11px var(--c);margin-right:8px}.logo{width:42px}.hero button{background:#081b2bd9}.hero button.on{background:#134051}.hero nav{flex-wrap:wrap}
+@media(max-width:740px){header{height:62px;gap:8px}header strong{font-size:13px;letter-spacing:1px}.hide,i{display:none}.logo{width:30px}.hero{padding:24px 16px 18px;background:linear-gradient(90deg,#061321b0,transparent)}.hero nav{margin-top:90px}p{font-size:13px;text-shadow:1px 1px 3px #000}.stats{grid-template-columns:1fr 1fr;padding:16px}.stats div:nth-child(3){border:0;padding:0}b{font-size:21px}.row{flex-wrap:wrap;gap:10px}section{padding:16px 12px}button{font-size:11px;padding:10px 9px}.detail{gap:10px}.detail span{font-size:12px}.detail strong{width:100%}td,th{font-size:11px;padding:12px 4px;letter-spacing:0}small,.tag{font-size:10px}label{width:100%}input{flex:1}h2{font-size:18px}#chart{height:190px}}
+
+#chart .halo,#chart .echo{transform-box:fill-box;transform-origin:center;pointer-events:none}
+#chart .halo{opacity:.42}
+#chart .echo{opacity:.34}
+@media (prefers-reduced-motion:no-preference){
+  #chart .halo{animation:breathe var(--period) ease-in-out var(--phase) infinite}
+  #chart .echo{animation:sonar 2.4s ease-out infinite}
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.72);opacity:.28}
+  50%{transform:scale(1.14);opacity:var(--power)}
+}
+@keyframes sonar{
+  0%{transform:scale(.37);opacity:0}
+  12%{opacity:.76}
+  85%,100%{transform:scale(1.36);opacity:0}
+}
+</style>
+<header><svg class=logo viewBox="0 0 46 36" stroke="#66e8ff" stroke-width="3" stroke-linecap="round"><path d="M3 16v4m6-10v16M15 4v28m6-20v12m6-18v24m6-17v10m6-8v6"/></svg><strong>ROCKET SILENCE</strong><small class=hide> / &nbsp; ROOSTER NETWORK</small><span class="right tag"><span class=dot></span>ARCHIVE</span><small>28 DEC 2026</small></header>
+<article><canvas id=sky></canvas><div class=hero><div class=tag>LV–01 &nbsp; / &nbsp; LICHEERV NANO</div><h1 id=time></h1><p id=caption></p><nav><button id=peak>Morning peak</button><button id=burst>05:53 burst</button><button id=play>▷ Replay day</button></nav></div>
+<div class=stats><div><small>Detections</small><b id=stats-count>31</b></div><div><small>First event</small><b id=stats-first>05:27:47</b></div><div><small>Peak · crow</small><b id=stats-peak><em>0.626</em></b></div><div><small>Last event</small><b id=stats-last>12:51:05</b></div></div></article>
+<section><div class=row><h2>Activity</h2><nav><button id=all>Full log</button><button id=zoom>15 min</button></nav><label class=right>Crow threshold <input id=threshold type=range min=0 max=625 step=5 value=0><output id=val></output></label></div>
+<div id=chart></div><div class=detail id=detail></div></section>
+<section><div class=row><h2>Event log</h2><small id=count></small><button class=right id=csv>↓ CSV</button></div><div class=scroll><table><thead><tr><th>Time</th><th>crow</th><th>chicken</th><th>Sec.</th><th>dBFS</th></tr></thead><tbody id=rows></tbody></table></div></section>
+<footer>28 December 2026 · Device time · LV–01 is a placeholder station ID. Model scores range from 0 to 1. Detections have not been verified against audio. Gaps between events do not confirm continuous recording. The landscape and sun position are illustrative.</footer>
+<script>
+const $=s=>document.getElementById(s)
+const FALLBACK=`052747 31 378 1 39.4
+053325 35 267 1 39
+055331 284 562 1 36.4
+055401 72 309 2.9 36.3
+055442 118 482 2.4 36.2
+055521 293 655 1.5 38.5
+055548 376 699 1 37.1
+055728 69 262 1 38.6
+060229 243 470 2.9 37.1
+060305 39 311 1 38.2
+062405 84 270 1 38.8
+073145 182 388 1.5 35.9
+074830 98 493 1.5 38.1
+075522 355 528 1 38.1
+080751 51 261 1 35.9
+081124 208 527 1 35.6
+082138 82 357 1 38.3
+085826 366 686 1.5 37.3
+085945 602 871 1.9 38.2
+090153 626 831 1 36.7
+092048 155 441 1.5 37.9
+092055 243 362 1 38.3
+094945 40 267 1 34.9
+095011 83 294 1 35.4
+095705 48 405 1 33.6
+100536 273 503 1 36.4
+102352 438 618 1.5 38.3
+102412 183 373 1.5 38.4
+114823 290 636 1 37.3
+114837 391 618 1 38
+125105 124 285 1 38.4`.split('\n').map((l,id)=>{let [s,c,k,d,r]=l.split(' ');return{id,t:+s.slice(0,2)*3600+s.slice(2,4)*60+ +s.slice(4),s:s.match(/../g).join(':'),c:+c,k:k/1000,d:+d,r:-r}})
+let data=FALLBACK.slice()
+function peakIdx(){let p=0;for(let i=1;i<data.length;i++)if(data[i].c>data[p].c)p=i;return p}
+function burstIdx(){for(let i=0;i<data.length-2;i++){if(data[i+2].t-data[i].t<300)return i}return 0}
+function updateStats(){let p=data[peakIdx()];$('stats-count').textContent=data.length;$('stats-first').textContent=data[0].s;$('stats-peak').innerHTML='<em>'+(p.c/1000).toFixed(3)+'</em>';$('stats-last').textContent=data[data.length-1].s}
+let cur=data[peakIdx()],z=false,base=0,timer,visible,x,y;
+function scene(){
+let a=$('sky'),w=a.clientWidth,h=a.parentNode.querySelector('.hero').offsetHeight;a.style.height=h+'px';a.width=w*2;a.height=h*2;let g=a.getContext('2d');g.scale(2,2)
+let seed=71,R=()=> (seed=seed*16807%2147483647)/2147483647,X=w*.745,Y=h*(.62-.16*(cur.t-19667)/26600),r=Math.min(w*.104,h*.31)
+function grad(q,...colors){colors.forEach((v,i)=>q.addColorStop(i/(colors.length-1),v));return q}
+g.fillStyle=grad(g.createLinearGradient(0,0,0,h),'#020c1c','#0a344e','#32879b','#091927');g.fillRect(0,0,w,h)
+for(let j=0;j<w*.55;j++){g.fillStyle='rgba(185,235,255,'+R()*.8+')';g.fillRect(R()*w,R()*h*.69,R()*1.6,1)}
+g.fillStyle=grad(g.createRadialGradient(X,Y,0,X,Y,r*3),'#ffb683','#ff805344','#fe743000');g.fillRect(0,0,w,h)
+for(let m of [1.15,1.52,2.1]){g.beginPath();g.strokeStyle='#a3eaff48';g.lineWidth=.6;g.arc(X,Y,r*m,0,7);g.stroke()}
+g.save();g.beginPath();g.arc(X,Y,r,0,7);g.clip();g.fillStyle=grad(g.createLinearGradient(0,Y-r,0,Y+r),'#fff7ca','#ffb46f','#fd6359');for(let i=-r;i<r;i+=4)g.fillRect(X-r,Y+i,r*2,Math.min(4.5,3.8-i/r*2));g.restore()
+for(let j=0;j<7;j++){
+let ridge=u=>h*(.68+j*.058-Math.abs(u-.74)*.61+.083*Math.sin(u*14+j*3)+.043*Math.cos(u*32+j)+.019*Math.sin(u*89+j)+.007*Math.sin(u*242+j))
+g.beginPath();g.moveTo(0,h);for(let n=0;n<=w;n++)g.lineTo(n,ridge(n/w)-R()*2);g.lineTo(w,h);g.closePath();g.fillStyle=['#347994','#205d7b','#174b66','#103852','#0b293f','#071e32','#04101f'][j];g.fill();g.strokeStyle='#72dcff66';g.stroke()
+for(let n=0;n<w;n+=3+R()*5){let v=ridge(n/w),H=(j+1)**2*(.15+R()*.78);g.fillRect(n,v-H,1,H+2);for(let b=1;b<8;b++){let B=b*H/40;g.beginPath();g.moveTo(n,v-H+b*H/9-3*B);g.lineTo(n-B,v-H+b*H/7);g.lineTo(n+B,v-H+b*H/7);g.fill()}}
+}
+g.strokeStyle='#78edff55';g.lineWidth=.7;for(let i=0;i<24;i++){g.beginPath();for(let n=0;n<w;n+=2){let u=n/w;g.lineTo(n,h*(.88+i*.008+.058*Math.sin(u*12+i*.092)+.027*Math.cos(u*29-i*.08)))}g.stroke()}
+}
+function filtered(){return data.filter(e=>e.c>=+$('threshold').value)}
+function render(){
+let f=filtered();visible=f.filter(e=>!z||Math.abs(e.t-base)<=450)
+$('time').textContent=cur.s;$('caption').innerHTML=(cur.id===peakIdx()?'Peak score of the day':'Event #'+(cur.id+1))+' &nbsp; · &nbsp; <em>crow '+(cur.c/1000).toFixed(3)+'</em>'
+$('val').textContent=($('threshold').value/1000).toFixed(3)
+for(let [n,v] of Object.entries({peak:cur.id===peakIdx(),burst:z&&base===data[burstIdx()].t+300,zoom:z,all:!z}))$(n).classList.toggle('on',v)
+let W=$('chart').clientWidth,H=$('chart').clientHeight,L=z?base-450:18900,U=z?base+450:46800
+x=e=>32+(e.t-L)/(U-L)*(W-53);y=e=>H-30-e.c/700*(H-50)
+let svg='<svg width="100%" height="100%" font-family="monospace" font-size="11" fill="#91abbe">'
+for(let c=0;c<=600;c+=200)svg+='<path stroke="#203748" stroke-dasharray="3 4" d="M32 '+y({c})+'H'+W+'"/><text y="'+(y({c})+4)+'">'+(c/1000).toFixed(1)+'</text>'
+for(let t=z?Math.ceil(L/180)*180:21600;t<=U;t+=z?(W<500?360:180):(W<500?7200:3600))svg+='<text text-anchor="middle" x="'+x({t})+'" y="'+(H-6)+'">'+new Date(t*1000).toISOString().slice(11,16)+'</text>'
+for(const [id,color] of [['ice','#5ee4ff'],['amber','#ffaf70']]){
+  svg+='<defs><radialGradient id="'+id+'"><stop stop-color="'+color+'" stop-opacity=".87"/><stop offset=".45" stop-color="'+color+'" stop-opacity=".31"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient></defs>'
+}
+// Carry each pulse across chart redraws, including during scrubbing.
+const now=performance.now()/1000
+for(const e of [...visible.filter(e=>e!==cur),cur]){
+  const active=e===cur, a=active?'#ffaf70':'#5ee4ff'
+  const period=active?2.4:3+((e.id*73+e.c)%201)/100
+  const phase=active?0:-((now+e.id*1.618)%period)
+  const power=active?1:.49+.45*e.c/626
+  svg+=`<path d="M${x(e)} ${H-30}V${y(e)}" stroke="${a}" stroke-width="2"/>
+    <g transform="translate(${x(e)} ${y(e)})">
+      <circle class="halo" r="${active?17:13}" fill="url(#${active?'amber':'ice'})" style="--power:${power};--period:${period}s;--phase:${phase}s"/>
+      ${active?'<circle class="echo" r="13" fill="none" stroke="#ffaf70" vector-effect="non-scaling-stroke"/>':''}
+      <circle r="3.5" fill="${a}"/>
+    </g>`
+}
+$('chart').innerHTML=svg+'</svg>'
+$('detail').innerHTML='<strong>'+cur.s+'</strong><span>crow '+(cur.c/1000).toFixed(3)+'</span><span>chicken '+cur.k.toFixed(3)+'</span><span>'+cur.d.toFixed(1)+' s</span><span>'+cur.r.toFixed(1)+' dBFS</span><nav class=right><button aria-label="Previous" id=prev>←</button><button aria-label="Next" id=next>→</button></nav>'
+$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)}
+$('rows').innerHTML=visible.map(e=>'<tr tabindex="0" data-id="'+e.id+'" class="'+(e===cur?'on':'')+'"><td>'+e.s+'</td><td>'+(e.c/1000).toFixed(3)+'<i style="--v:'+e.c/10+'%"></i></td><td>'+e.k.toFixed(3)+'</td><td>'+e.d.toFixed(1)+'</td><td>'+e.r.toFixed(1)+'</td></tr>').join('')
+$('count').textContent=visible.length+' of '+data.length;scene()
+}
+function step(n){let f=filtered();cur=f[(f.indexOf(cur)+n+f.length)%f.length];if(z&&Math.abs(cur.t-base)>450)base=cur.t;render()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▷ Replay day'}
+$('threshold').oninput=()=>{stop();let f=filtered();if(!f.includes(cur))cur=f.reduce((a,b)=>Math.abs(a.t-cur.t)<Math.abs(b.t-cur.t)?a:b);if(z&&Math.abs(base-cur.t)>450)base=cur.t;render()}
+$('burst').onclick=()=>{stop();$('threshold').value=0;z=true;cur=data[burstIdx()];base=cur.t+300;render()}
+$('peak').onclick=()=>{stop();cur=data[peakIdx()];z=false;render()}
+$('all').onclick=()=>{stop();z=false;render()};$('zoom').onclick=()=>{stop();z=true;base=cur.t;render()}
+$('play').onclick=()=>{if(timer)return stop();z=false;cur=filtered()[0];render();$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{if(cur===filtered().at(-1))stop();else step(1)},1150)}
+$('rows').onclick=e=>{stop();cur=data[e.target.closest('tr').dataset.id];render()}
+$('rows').onkeydown=e=>{if(e.key==='Enter')e.target.click()}
+function pick(e){stop();let rect=$('chart').getBoundingClientRect(),dist=v=>Math.hypot(x(v)+rect.left-e.clientX,(y(v)+rect.top-e.clientY)*.35);cur=visible.reduce((a,b)=>dist(a)<dist(b)?a:b);render()}
+$('chart').onpointerdown=pick;$('chart').onpointermove=e=>{if(e.buttons)pick(e)}
+$('csv').onclick=()=>{let a=document.createElement('a');a.download='Rocket-Silence-2026-12-28.csv';a.href=URL.createObjectURL(new Blob([['timestamp,crow,chicken,duration_s,rms_dbfs',...visible.map(e=>['2026-12-28 '+e.s,e.c/1000,e.k,e.d,e.r].join(','))].join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+window.onresize=render;render()
+;(async()=>{try{
+const today=new Date().toISOString().slice(0,10)
+const r=await fetch('/api/v1/events?station=LV-01&date='+today+'&limit=500')
+const j=await r.json()
+if(!j.events||j.events.length===0)return
+const evts=j.events.reverse()
+data=evts.map((e,id)=>{const d=new Date(e.ts),h=d.getUTCHours(),m=d.getUTCMinutes(),s=d.getUTCSeconds();return{id,t:h*3600+m*60+s,s:[h,m,s].map(n=>String(n).padStart(2,'0')).join(':'),c:Math.round(e.crow_score*1000),k:e.chicken_score||0,d:e.duration_sec||1,r:e.rms_dbfs||0}})
+cur=data[peakIdx()];z=false;updateStats();render()
+console.log('Loaded '+data.length+' events from API')
+}catch(e){console.warn('API unavailable, using fallback data',e)}})()
+</script></html>

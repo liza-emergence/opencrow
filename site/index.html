@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenCrow — The Planet's Morning Pulse</title>
+<meta name="description" content="For 10,000 years, roosters woke humanity. We're digitizing that alarm clock. Find your next natural wake-up time.">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#050d16;--card:#091522;--border:#203748;--text:#ebf7ff;--dim:#94adbf;--cyan:#66e8ff;--amber:#ffae75;--glow:0 0 20px #66e8ff33}
+body{background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,system-ui,Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+
+/* Nav */
+nav.top{position:sticky;top:0;z-index:100;background:#050d16ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;height:60px;gap:24px}
+nav.top .brand{font:bold 15px 'Courier New',monospace;letter-spacing:2px;color:var(--cyan);display:flex;align-items:center;gap:10px}
+nav.top .links{margin-left:auto;display:flex;gap:20px;font:13px 'Courier New',monospace;letter-spacing:.5px}
+nav.top .links a{color:var(--dim);transition:color .2s}nav.top .links a:hover{color:var(--cyan);text-decoration:none}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow);margin-right:6px}
+
+/* Hero */
+.hero{padding:80px 5vw 60px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#0a344e44,transparent 70%)}
+.hero h1{font-size:clamp(32px,5vw,64px);font-weight:300;letter-spacing:-.03em;margin-bottom:16px}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero p{color:var(--dim);max-width:560px;margin:0 auto 40px;font-size:17px}
+
+/* Alarm card */
+.alarm-card{max-width:480px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center}
+.alarm-card h2{font:300 18px monospace;color:var(--dim);letter-spacing:1px;margin-bottom:20px}
+.alarm-time{font:200 clamp(48px,8vw,80px) monospace;color:var(--amber);letter-spacing:-.04em;margin:16px 0 8px;text-shadow:0 0 30px #ffae7544}
+.alarm-label{font:13px monospace;color:var(--dim);margin-bottom:20px}
+.alarm-sub{font:12px monospace;color:#506878;margin-top:8px}
+.btn{display:inline-block;background:#0d1d2b;color:#bed3e1;border:1px solid #284253;border-radius:8px;padding:12px 24px;font:13px 'Courier New',monospace;cursor:pointer;transition:all .2s}
+.btn:hover{background:#123848;color:var(--cyan);border-color:#408296;text-decoration:none}
+
+/* Sections */
+.section{padding:60px 5vw;max-width:900px;margin:0 auto}
+.section h2{font-size:28px;font-weight:400;margin-bottom:24px;letter-spacing:-.02em}
+.section h2 span{color:var(--cyan)}
+.divider{border:0;border-top:1px solid var(--border);margin:0}
+
+/* Stats strip */
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:40px auto;max-width:720px}
+.stats-strip div{background:var(--card);padding:20px;text-align:center}
+.stats-strip small{font:12px monospace;color:var(--dim);letter-spacing:.5px}
+.stats-strip b{display:block;font:28px monospace;margin-top:6px;letter-spacing:-1px;color:var(--cyan)}
+
+/* Story */
+.story{color:var(--dim);font-size:15px;line-height:1.8}
+.story strong{color:var(--text)}
+.story em{color:var(--amber);font-style:normal}
+
+/* Join */
+.join-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.join-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px}
+.join-card h3{font:500 16px monospace;color:var(--cyan);margin-bottom:8px}
+.join-card p{font-size:14px;color:var(--dim);line-height:1.6}
+
+/* Footer */
+footer{text-align:center;padding:40px 5vw;font:12px monospace;color:#384858;border-top:1px solid var(--border)}
+
+/* Map placeholder */
+.map-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:30px 0;position:relative;height:300px;display:flex;align-items:center;justify-content:center}
+.map-wrap .coming{font:14px monospace;color:var(--dim)}
+
+/* Station badges */
+.station-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.badge{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font:13px monospace}
+.badge .flag{margin-right:6px}
+.badge .count{color:var(--cyan);margin-left:8px}
+
+@media(max-width:600px){
+  nav.top{padding:0 16px;gap:12px}
+  nav.top .links{gap:12px}
+  .hero{padding:50px 16px 40px}
+  .alarm-card{padding:24px 16px}
+  .section{padding:40px 16px}
+}
+</style>
+</head><body>
+
+<nav class="top">
+  <div class="brand"><span class="dot"></span>OPENCROW</div>
+  <div class="links">
+    <a href="#alarm">Your alarm</a>
+    <a href="#about">About</a>
+    <a href="#join">Join</a>
+    <a href="/stations/">Stations ↗</a>
+  </div>
+</nav>
+
+<!-- HERO + ALARM -->
+<div class="hero" id="alarm">
+  <h1>The planet's morning <em>pulse</em></h1>
+  <p>For 10,000 years, roosters woke humanity before sunrise. We're building a global network to digitize that ancient alarm clock.</p>
+
+  <div class="alarm-card">
+    <h2>YOUR NEXT NATURAL ALARM</h2>
+    <div id="alarm-loading" style="color:var(--dim);font:14px monospace;padding:20px">
+      <a href="#" class="btn" id="locate-btn" onclick="getAlarm();return false">📍 Find my wake-up time</a>
+    </div>
+    <div id="alarm-result" style="display:none">
+      <div class="alarm-time" id="alarm-time">05:28</div>
+      <div class="alarm-label" id="alarm-info">predicted first crow · tomorrow</div>
+      <div class="alarm-sub" id="alarm-detail">Based on civil dawn at your latitude</div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE STATS -->
+<div class="stats-strip" id="live-stats">
+  <div><small>Stations</small><b id="st-count">5</b></div>
+  <div><small>Events today</small><b id="st-events">—</b></div>
+  <div><small>Countries</small><b id="st-countries">4</b></div>
+  <div><small>Earliest ΔT</small><b id="st-delta">—</b></div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <h2>What is <span>OpenCrow</span>?</h2>
+  <div class="story">
+    <p>Long before alarm clocks, before electricity, before cities — <strong>roosters told humans when morning was coming</strong>. Research from Nagoya University confirmed what farmers always knew: roosters don't just react to light. They anticipate sunrise using an internal circadian clock, crowing 60–90 minutes before the sun appears.</p>
+
+    <p style="margin-top:16px"><strong>Yes, we can calculate sunrise to the second.</strong> We know civil dawn, nautical dawn, solar elevation at any point on Earth. So why build a physical sensor network?</p>
+
+    <p style="margin-top:16px">Because <em>the algorithm predicts the sun — not the rooster</em>. Real-world crowing depends on breed, temperature, season, cloud cover, artificial light, flock dynamics, and factors we haven't mapped yet. Our stations capture <strong>when it actually happens</strong> — not when a formula says it should. Every event refines the model, turning astronomical prediction into biological ground truth.</p>
+
+    <p style="margin-top:16px">And just like large language models improved dramatically with more training data, <strong>prediction accuracy scales with volume</strong>. A single rooster is noisy — maybe he ate poorly yesterday, maybe he slept through the night. But thousands of roosters across hundreds of stations? The noise cancels out, the signal sharpens. Every new station makes the entire network smarter.</p>
+
+    <p style="margin-top:16px">This data is a goldmine for science: circadian biologists studying animal internal clocks, ecologists tracking light pollution impact, climate researchers looking for behavioral shifts across latitudes. <strong>No dataset like this exists.</strong></p>
+
+    <p style="margin-top:16px">We enrich every event with <em>solar math</em>: sunrise time, civil dawn, solar elevation, and the key metric — <strong>ΔT</strong>, the gap between the first crow and sunrise. A negative ΔT means the rooster called before the sun. The more negative, the more remarkable. Over time, ΔT patterns across stations will reveal what purely mathematical models cannot.</p>
+
+    <p style="margin-top:16px">Our goal: build a living map of the planet's morning pulse. <strong>Every dawn, somewhere on Earth, a rooster is already calling.</strong></p>
+  </div>
+
+  <div class="map-wrap">
+    <div class="coming">🌍 Interactive world map · coming soon</div>
+  </div>
+
+  <div class="station-list" id="stations-badges"></div>
+</div>
+
+<hr class="divider">
+
+<!-- JOIN -->
+<div class="section" id="join">
+  <h2>Join the <span>network</span></h2>
+
+  <div class="join-options">
+    <div class="join-card">
+      <h3>🎙 Host a station</h3>
+      <p>Got a rooster nearby and a Raspberry Pi or similar SBC? Set up a monitoring station and contribute real data to the network. We provide the software — you provide the rooster.</p>
+    </div>
+    <div class="join-card">
+      <h3>🔬 Research access</h3>
+      <p>Academic researcher studying circadian biology, animal behavior, or environmental science? Request access to our raw dataset with full solar enrichment.</p>
+    </div>
+    <div class="join-card">
+      <h3>⌨️ Contribute code</h3>
+      <p>OpenCrow is open source. The station software, API, and this dashboard are all on GitHub. PRs welcome.</p>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:30px">
+    <a href="mailto:opencrow@emergenti.cloud" class="btn">Get in touch →</a>
+  </p>
+</div>
+
+<footer>
+  OpenCrow · open-source citizen science · 2026<br>
+  <span style="color:#506878">Gallicinium — the Roman night watch when roosters herald the dawn</span>
+</footer>
+
+<script>
+// Solar math (simplified astral for browser)
+function civilDawnUTC(lat, lon, date) {
+  // Solar calculations for civil dawn (-6° depression)
+  const d = date || new Date()
+  const start = new Date(d.getFullYear(), 0, 0)
+  const doy = Math.floor((d - start) / 86400000)
+  const toRad = x => x * Math.PI / 180
+  const toDeg = x => x * 180 / Math.PI
+
+  // Solar declination
+  const decl = -23.45 * Math.cos(toRad(360/365 * (doy + 10)))
+  const declRad = toRad(decl)
+  const latRad = toRad(lat)
+
+  // Hour angle for -6° (civil dawn)
+  const zenith = 96 // 90 + 6 for civil dawn
+  const cosH = (Math.cos(toRad(zenith)) - Math.sin(latRad)*Math.sin(declRad)) / (Math.cos(latRad)*Math.cos(declRad))
+  if (cosH > 1 || cosH < -1) return null // no dawn at this latitude
+
+  const H = toDeg(Math.acos(cosH))
+
+  // Equation of time (approximate)
+  const B = toRad(360/365 * (doy - 81))
+  const EoT = 9.87*Math.sin(2*B) - 7.53*Math.cos(B) - 1.5*Math.sin(B)
+
+  // Civil dawn in minutes from midnight UTC
+  const noon = 720 - 4*lon - EoT
+  const dawnMin = noon - 4*H
+
+  return dawnMin
+}
+
+function getAlarm() {
+  const btn = document.getElementById('locate-btn')
+  btn.textContent = 'Locating...'
+
+  if (!navigator.geolocation) {
+    showAlarm(56.95, 24.1) // fallback to LV-01
+    return
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => showAlarm(pos.coords.latitude, pos.coords.longitude),
+    () => showAlarm(56.95, 24.1) // fallback
+  )
+}
+
+function showAlarm(lat, lon) {
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+
+  const dawnMin = civilDawnUTC(lat, lon, tomorrow)
+  if (dawnMin === null) {
+    document.getElementById('alarm-result').style.display = 'block'
+    document.getElementById('alarm-loading').style.display = 'none'
+    document.getElementById('alarm-time').textContent = '—:—'
+    document.getElementById('alarm-info').textContent = 'No dawn at your latitude tomorrow (polar night/day)'
+    return
+  }
+
+  // Apply average ΔT offset: roosters crow ~70min before sunrise
+  // Civil dawn is ~30min before sunrise, so crow ≈ civil dawn - 40min
+  const crowMin = dawnMin - 40
+
+  // Convert UTC minutes to local
+  const offsetMin = -(new Date().getTimezoneOffset())
+  const localMin = ((crowMin + offsetMin) % 1440 + 1440) % 1440
+  const h = Math.floor(localMin / 60)
+  const m = Math.round(localMin % 60)
+  const timeStr = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0')
+
+  const dawnLocalMin = ((dawnMin + offsetMin) % 1440 + 1440) % 1440
+  const dh = Math.floor(dawnLocalMin / 60)
+  const dm = Math.round(dawnLocalMin % 60)
+  const dawnStr = String(dh).padStart(2,'0') + ':' + String(dm).padStart(2,'0')
+
+  document.getElementById('alarm-result').style.display = 'block'
+  document.getElementById('alarm-loading').style.display = 'none'
+  document.getElementById('alarm-time').textContent = timeStr
+  document.getElementById('alarm-info').textContent = 'predicted first crow · tomorrow · your local time'
+  document.getElementById('alarm-detail').textContent = 'Civil dawn ' + dawnStr + ' · ΔT ≈ −70 min · lat ' + lat.toFixed(1) + '°'
+}
+
+// Load live stats from API
+async function loadStats() {
+  try {
+    const r = await fetch('/api/v1/stations')
+    const d = await r.json()
+    if (!d.stations) return
+    const s = d.stations
+    const countries = new Set(s.map(x => x.country_code))
+    const totalEvents = s.reduce((a,b) => a + (b.events_24h || 0), 0)
+
+    document.getElementById('st-count').textContent = s.length
+    document.getElementById('st-events').textContent = totalEvents
+    document.getElementById('st-countries').textContent = countries.size
+
+    // Build station badges
+    const flags = {LV:'🇱🇻',ES:'🇪🇸',KE:'🇰🇪',JP:'🇯🇵',BR:'🇧🇷',FI:'🇫🇮',US:'🇺🇸',IN:'🇮🇳',AU:'🇦🇺'}
+    const badges = s.map(st =>
+      `<div class="badge"><span class="flag">${flags[st.country_code]||'🌍'}</span>${st.station_id}<span class="count">${st.events_24h||0}</span></div>`
+    ).join('')
+    document.getElementById('stations-badges').innerHTML = badges
+
+    // Find earliest ΔT
+    const evR = await fetch('/api/v1/events?limit=500&min_crow=0.05')
+    const evD = await evR.json()
+    if (evD.events && evD.events.length) {
+      const minDelta = Math.min(...evD.events.filter(e=>e.delta_t_sunrise_min<0).map(e=>e.delta_t_sunrise_min))
+      if (isFinite(minDelta)) {
+        document.getElementById('st-delta').textContent = Math.round(minDelta) + ' min'
+      }
+    }
+  } catch(e) { console.warn('Stats unavailable', e) }
+}
+
+loadStats()
+</script>
+</body></html>

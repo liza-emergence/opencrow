@@ -1,0 +1,11 @@
+{
+  "station_id": "LV-001",
+  "name": "Latvia Rural",
+  "lat": 56.95,
+  "lon": 24.10,
+  "elevation": 50,
+  "timezone": "Europe/Riga",
+  "device": "LicheeRV Nano",
+  "owner": "Alex",
+  "notes": "First station. Monitoring since Dec 2026."
+}
