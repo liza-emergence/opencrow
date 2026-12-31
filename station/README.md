@@ -184,3 +184,37 @@ cd /opt/opencrow-station && venv/bin/python3 crowdd.py --test-mic
 ## License
 
 Part of the [OpenCrow](https://opencrow.org) project. Open source.
+
+## Two setup paths
+
+### Path A — Debian / Ubuntu / Raspberry Pi OS
+
+Full automated setup. Installs Python, ML model, systemd service:
+
+```bash
+sudo ./setup.sh
+```
+
+### Path B — Buildroot / BusyBox / LicheeRV Nano / any Linux
+
+If you already have detection running (compiled crowdd or similar), you only need **the uploader** to send events to the API:
+
+1. Copy `upload.sh` to your device
+2. Create API key file:
+   ```
+   echo "YOUR_API_KEY" > /opt/opencrow-station/api.key
+   ```
+3. Configure (env vars or edit the script header):
+   - `OPENCROW_STATION_ID` — your station ID (e.g. `LV-01`)
+   - `OPENCROW_LOG` — path to your crowdd log file
+   - `OPENCROW_TZ` — your UTC offset (e.g. `+02:00`)
+4. Test:
+   ```
+   ./upload.sh --dry-run
+   ```
+5. Add to cron (every 10 min):
+   ```
+   echo '*/10 * * * * /opt/opencrow-station/upload.sh >> /var/log/opencrow-upload.log 2>&1' | crontab -
+   ```
+
+**Requirements:** `sh` + `curl` (or `wget`). That's it. No Python, no pip, no apt-get.
