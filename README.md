@@ -2,75 +2,124 @@
 
 **Nature's original alarm clock. Now open source.**
 
-OpenCrow is an open-source distributed network for monitoring rooster crow times and correlating them with solar data. The algorithm predicts the sun — not the rooster. Real crow data is biological ground truth.
+OpenCrow is a distributed citizen-science network that monitors rooster crow times and correlates them with solar data. The algorithm predicts the sun — not the rooster. Real crow data is biological ground truth.
+
+**Website:** [opencrow.org](https://opencrow.org)
 
 ## Why?
 
-Sunrise calculators tell you when the sun *should* rise. Roosters tell you when the day *actually* begins. One rooster is noisy data — thousands of roosters sharpen the signal, just like more training data improved LLMs.
+Sunrise calculators tell you when the sun *should* rise. Roosters tell you when the day *actually* begins.
 
-OpenCrow collects real crow timestamps from stations worldwide, enriches them with solar ephemeris (civil dawn, nautical dawn, sunrise), and publishes the data openly for researchers and citizen scientists.
+One rooster is noisy data. Thousands of roosters sharpen the signal — a planetary-scale biological clock. OpenCrow collects real crow timestamps from stations worldwide, enriches them with solar ephemeris (civil dawn, nautical dawn, sunrise), and publishes the data openly for researchers.
 
-## Architecture
+> Roosters have been crowing before dawn for thousands of years.
+> A 2013 study (Shimmura & Yoshimura, [DOI](https://doi.org/10.1016/j.cub.2013.02.015)) confirmed this is driven by an internal circadian clock, not external light.
+
+## How it works
 
 ```
-Station (mic + edge ML) → API (Flask + PostgreSQL) → Dashboard (vanilla JS)
+USB mic → YAMNet (on-device) → event log → HTTPS batch POST → API → PostgreSQL
 ```
 
-- **Stations** — Raspberry Pi / LicheeRV with microphone, running local crow detection
-- **API** — Flask server with PostgreSQL, solar enrichment via `astral`
-- **Dashboard** — Real-time event viewer with charts and CSV export
-- **Site** — Landing page with browser-side "Your Alarm" predictor
+1. A **station** (LicheeRV Nano ~$15 + USB mic) listens to ambient sound
+2. **YAMNet** (TensorFlow Lite) classifies audio on-device — no audio leaves the station
+3. When a rooster crow is detected, the station logs the timestamp and confidence scores
+4. Events are batched and sent to the **OpenCrow API** over HTTPS
+5. The API enriches events with solar data and serves the **dashboard**
 
-## Project Structure
+**Privacy by design:** stations transmit only timestamps and confidence scores. No audio recordings are sent or stored on the server.
+
+## Set up a station
+
+**Hardware:** LicheeRV Nano (~$15) + any USB microphone (~$5). Total: ~$25.
+
+```bash
+# 1. Clone
+git clone https://github.com/liza-emergence/opencrow.git
+cd opencrow/station
+
+# 2. Run setup (installs deps, creates venv, downloads YAMNet, sets up systemd)
+sudo bash setup.sh
+
+# 3. Configure
+sudo nano /opt/opencrow-station/config.yaml
+# → Set your station_id and api_key
+# → Set audio_device (find yours with: arecord -l)
+
+# 4. Test
+cd /opt/opencrow-station
+venv/bin/python3 crowdd.py --test-mic    # check microphone works
+venv/bin/python3 crowdd.py --test-api    # check API connectivity
+
+# 5. Start
+sudo systemctl start opencrow-station
+sudo journalctl -u opencrow-station -f   # watch logs
+```
+
+See [station/README.md](station/README.md) for detailed setup, WiFi configuration, TFLite on RISC-V, and diagnostics.
+
+## API
+
+Base URL: `https://opencrow.org/api/v1`
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/stations` | List all stations |
+| `GET` | `/stations/{id}/morning?date=YYYY-MM-DD` | Morning summary (first crow, confirmed time, forecast) |
+| `GET` | `/stations/{id}/events?date=YYYY-MM-DD` | Event log for a date |
+| `POST` | `/stations/{id}/events` | Ingest events (Bearer token auth) |
+
+### Event payload
+
+```json
+[
+  {
+    "observed_at": "2026-12-31T04:42:17.123Z",
+    "crow_confidence": 0.87,
+    "chicken_confidence": 0.12,
+    "duration_sec": 0.98,
+    "rms_dbfs": -23.4
+  }
+]
+```
+
+## Project structure
 
 ```
 api/              Flask API server
-  server.py       Main application
+  server.py
   requirements.txt
+station/          Station client daemon (runs on LicheeRV Nano)
+  crowdd.py       Main daemon — capture → classify → batch → send
+  setup.sh        First-run installer
+  config.example.yaml
+  opencrow-station.service
 dashboard/        Real-time monitoring dashboard
-  index.html
-site/             Landing & about page
-  index.html
+site/             Landing & about pages
 scripts/          Data pipeline & utilities
-  enrich_events.py
-  create_simulated_stations.py
-  import_lv01_dec28.py
-stations/         Station configs
-  LV-001.json     First station (Latvia)
-plans/            Module plans with task checklists
-  api-backend.md
-  station-client.md
-  frontend.md
-  data-science.md
-  devops.md
-  content.md
+stations/         Station registry (JSON configs)
 ```
 
-## Quick Start
+## Research
 
-### API Server
+OpenCrow data is available for academic research. Each event includes:
+- Precise UTC timestamp
+- Crow/chicken confidence scores (0–1)
+- Audio RMS level (dBFS)
+- Station metadata (region, timezone, coordinates)
+- Solar enrichment (civil dawn, sunrise, solar noon)
 
-```bash
-cd api
-pip install -r requirements.txt
-python server.py
-# Runs on port 18810
-```
+Contact: research@opencrow.org
 
-### Database
+## Contributing
 
-PostgreSQL, schema `rooster`:
-- `stations` — registered monitoring stations
-- `events` — crow timestamps with solar enrichment
+Contributions welcome. The easiest way to contribute is to **host a station** — a ~$25 setup that runs itself.
 
-## Live Demo
+Code contributions: fork, branch, PR. No special tooling required.
 
-- **Dashboard**: [emergenti.cloud](https://emergenti.cloud)
-- **About**: [emergenti.cloud/about](https://emergenti.cloud/about)
+## License
 
-## Data License
-
-Code: MIT  
+Code: [MIT](LICENSE)
 Data: CC BY 4.0
 
 ## Status
@@ -78,7 +127,5 @@ Data: CC BY 4.0
 🟡 **Early alpha** — First station (LV-01, Latvia) reporting. Network expansion in progress.
 
 ---
-
-*Powered by nature. Maintained by humans and AI. Operated by roosters.*
 
 *Thousands of years in production. Finally open source.*
