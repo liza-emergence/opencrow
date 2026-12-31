@@ -232,15 +232,30 @@ export OPENCROW_TZ=+02:00
 
 # Test
 ./upload.sh --dry-run
-
-# Cron — upload every 10 minutes + daily log rotation
-crontab -l > /tmp/cron.bak 2>/dev/null
-cat >> /tmp/cron.bak << 'CRON'
-*/10 * * * * cd /root && ./upload.sh >> /var/log/opencrow-upload.log 2>&1
-0 0 * * * cp /root/rooster.log /root/rooster.log.1 && : > /root/rooster.log
-CRON
-crontab /tmp/cron.bak
 ```
+
+### Cron — periodic upload (BusyBox)
+
+Buildroot / BusyBox ships `crond` but the spool directory may not exist:
+
+```sh
+# Create spool directory (one-time)
+mkdir -p /var/spool/cron/crontabs
+
+# Write crontab: upload every 30 min + daily log rotation
+cat > /var/spool/cron/crontabs/root << 'EOF'
+*/30 * * * * OPENCROW_API_KEY=$(cat /root/api.key) OPENCROW_LOG=/root/rooster.log /root/upload.sh >> /root/upload.log 2>&1
+0 0 * * * cp /root/rooster.log /root/rooster.log.1 && : > /root/rooster.log
+EOF
+
+# Start crond (runs in background)
+crond -b
+
+# Verify
+ps | grep crond
+```
+
+> **Note:** On full Linux (Debian, Ubuntu), use the standard `crontab -e` instead.
 
 ## Autostart on boot
 
@@ -251,12 +266,16 @@ For Buildroot systems without systemd, add to `/etc/init.d/S99opencrow`:
 case "$1" in
 start)
     echo "Starting OpenCrow..."
+    # Ensure crond spool exists and start cron daemon
+    mkdir -p /var/spool/cron/crontabs
+    crond -b
+    # Start detection pipeline
     cd /root
     arecord -Dhw:0,0 -f S16_LE -r 16000 -c 1 -t raw --buffer-size=32000 | \
       ./rooster_detect -m yamnet.tflite -t 0.25 -o crows.csv 2>> rooster.log &
     ;;
 stop)
-    killall rooster_detect arecord 2>/dev/null
+    killall rooster_detect arecord crond 2>/dev/null
     ;;
 esac
 ```
