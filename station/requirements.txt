@@ -1,0 +1,15 @@
+# OpenCrow station daemon — Python dependencies
+# For LicheeRV Nano (RISC-V) or any Linux SBC with USB mic
+
+numpy>=1.24
+PyYAML>=6.0
+
+# Audio capture — install ONE of these:
+# Option A: sounddevice (recommended if pip works)
+# sounddevice>=0.4
+# Option B: skip — crowdd falls back to `arecord` (alsa-utils)
+
+# ML classification — install if available for your arch:
+# tflite-runtime>=2.14
+# On RISC-V: may need to build from source or use tflite-runtime wheel
+# Without it, crowdd runs in RMS-only mode (no classification)

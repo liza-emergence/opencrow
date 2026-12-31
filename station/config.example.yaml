@@ -1,0 +1,56 @@
+# ───────────────────────────────────────────────────────
+# OpenCrow Station — config.yaml
+# Copy to config.yaml and edit for your station.
+# All values can also be set via OPENCROW_* env vars.
+# ───────────────────────────────────────────────────────
+# tap_version: 0.1
+# title: OpenCrow station config template
+# source_type: collaborative
+# authors:
+#   - {type: human, name: Alex, roles: [ideation]}
+#   - {type: ai, name: Liza, model: claude-opus-4-6, provider: anthropic, roles: [drafting]}
+# updated: 2026-12-31
+
+# Your station ID (assigned on registration)
+station_id: "STATION-01"
+
+# API endpoint and auth
+api_url: "https://opencrow.org/api/v1"
+api_key: ""    # Bearer token — get yours at opencrow.org/host
+
+# ── Audio ──────────────────────────────────────────────
+# ALSA device name. Run `arecord -l` to list devices.
+# Typical USB mic on LicheeRV Nano: "plughw:1,0"
+audio_device: "default"
+sample_rate: 16000
+
+# ── Detection ─────────────────────────────────────────
+# Path to YAMNet TFLite model (download with setup.sh)
+model_path: "yamnet.tflite"
+
+# Min crow_confidence to register an event (0.0–1.0)
+crow_threshold: 0.35
+
+# Suppress duplicate events within N seconds
+cooldown_sec: 2.0
+
+# ── Batching & sending ────────────────────────────────
+# Send when N events accumulate:
+batch_size: 10
+
+# …or after N seconds since last send (whichever first):
+batch_interval_sec: 60
+
+# Max unsent events in memory before spooling to disk:
+max_unsent: 500
+
+# Retry interval on network failure:
+retry_interval_sec: 30
+
+# Directory for offline event spool (auto-created):
+offline_spool: "spool/"
+
+# ── Logging ───────────────────────────────────────────
+log_file: "crowdd.log"
+log_level: "INFO"             # DEBUG | INFO | WARNING | ERROR
+event_log: "events.jsonl"     # local event log (append-only)

@@ -1,0 +1,23 @@
+# tap_version: 0.1
+# title: OpenCrow station systemd unit
+# authors:
+#   - {type: ai, name: Liza, model: claude-opus-4-6, provider: anthropic, roles: [drafting]}
+# updated: 2026-12-31
+
+[Unit]
+Description=OpenCrow Station Daemon
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/opencrow-station
+ExecStart=/opt/opencrow-station/venv/bin/python3 /opt/opencrow-station/crowdd.py -c /opt/opencrow-station/config.yaml
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SupplementaryGroups=audio
+
+[Install]
+WantedBy=multi-user.target
