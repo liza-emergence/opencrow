@@ -15,7 +15,7 @@ set -euo pipefail
 
 INSTALL_DIR="/opt/opencrow-station"
 SERVICE_NAME="opencrow-station"
-YAMNET_URL="https://storage.googleapis.com/tfhub-lite-models/google/lite-model/yamnet/classification/tflite/1.tflite"
+YAMNET_URL="https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite"
 YAMNET_FILE="yamnet.tflite"
 
 echo "═══════════════════════════════════════════════"
